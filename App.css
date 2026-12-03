@@ -1,0 +1,149 @@
+/* ==========================================
+   AI HealthInsight Pro - App.css
+   Global Styles & Tailwind Config
+   ========================================== */
+
+/* --- Tailwind Base Config --- */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- Custom Color Palette --- */
+:root {
+  --primary: #1e3a8a;
+  --primary-light: #3b82f6;
+  --primary-dark: #1e40af;
+  --secondary: #f59e0b;
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --background: #f8fafc;
+  --background-mobile: #f1f5f9;
+  --card: #ffffff;
+  --card-hover: #f1f5f9;
+  --border: #e2e8f0;
+  --border-hover: #cbd5e1;
+  --text: #1e293b;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --success-bg: #d1fae5;
+  --success-text: #059669;
+  --danger-bg: #fee2e2;
+  --danger-text: #dc2626;
+}
+
+/* --- Root Theme Override --- */
+[data-theme='dark'] {
+  --primary: #1e3a8a;
+  --primary-light: #60a5fa;
+  --primary-dark: #1e40af;
+  --secondary: #f59e0b;
+  --success: #059669;
+  --danger: #f87171;
+  --warning: #f59e0b;
+  --background: #0f172b;
+  --background-mobile: #1e293b;
+  --card: #1e293b;
+  --card-hover: #334155;
+  --border: #334155;
+  --border-hover: #475467;
+  --text: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --success-bg: #059669;
+  --success-text: #059669;
+  --danger-bg: #991b1b;
+  --danger-text: #dc2626;
+}
+
+/* --- Preflight Overrides --- */
+body {
+  @apply bg-background text-text antialiased;
+}
+
+/* --- Smooth Transitions --- */
+* {
+  @apply transition-colors transition-shadow 0.2s ease;
+}
+
+/* --- Focus States --- */
+*:focus-visible {
+  @apply outline-none ring-2 ring-primary-500/50;
+}
+
+/* --- Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    @apply transition-none !important;
+    animation: none !important;
+  }
+}
+
+/* --- Custom Scrollbar --- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--muted);
+}
+
+/* --- Selection Color --- */
+::selection {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+/* --- Animation Keyframes --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.animate-pulse-slow {
+  animation: pulse 3s ease-in-out infinite;
+}
+
+/* --- Reduced Motion fallback --- */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up,
+  .animate-fade-in,
+  .animate-pulse-slow {
+    animation: none;
+    opacity: 1;
+  }
+}
